@@ -34,7 +34,7 @@ Both definitions use this notion in place of "stationary" (`Pos` in `Definition/
 
 It uses the idea of reflection degrees in base- $\Lambda$ form from T. Arai, [arXiv:1907.07611](https://arxiv.org/abs/1907.07611), but it is not a transcription of Arai's definition. In particular, the degree $\nu$ takes part in the stage, which makes collapses injective in all arguments.
 
-Fix $N \ge 3$ and an $(N-1)$-positive $K$. Write $\Omega = \omega_1$, $\mathbin{\sharp}$ for the natural sum, $Z = \omega^{K \mathbin{\sharp} K}$, and $x^+$ for the least uncountable cardinal above $x$ (so $0^+ = \Omega$).
+Fix $N \ge 3$ and an **$(N-1)$-positive $K$**. Write $\Omega = \omega_1$, $\mathbin{\sharp}$ for the natural sum, $Z = \omega^{K \mathbin{\sharp} K}$, and $x^+$ for the least uncountable cardinal above $x$ (so $0^+ = \Omega$).
 
 **Degrees** (`Definition/Degrees.lean`). Expressions $\varnothing$ and $x + \Lambda^y \cdot c$, where $x, y$ are expressions and $c$ is an ordinal, called a *coefficient*. $\Lambda$ is only a symbol.
 A degree of a collapse is a sequence $\nu = (\nu_2, \dots, \nu_{N-1})$.
@@ -76,7 +76,7 @@ If there is no such $\kappa$, the value is $\pi$.
 
 **Its limit.** $\psi_\Omega(\varepsilon_{K+1})$ (`limO`) is the supremum of $\psi_\Omega(K+1),\ \psi_\Omega(\omega^{K+1}),\ \psi_\Omega(\omega^{\omega^{K+1}}),\ \dots$ (`limO_eq`).
 
-**Explanation:** `document/ocf.pdf` starts with $N = 3$, where a degree is a single ordinal, and has examples and exercises.
+**Explanation:** [`document/modified-arai-ocf.pdf`](./document/modified-arai-ocf.pdf) starts with $N = 3$, where a degree is a single ordinal, and has examples and exercises.
 
 ## Degrees of Reflection OCF
 
@@ -107,7 +107,7 @@ In `Single/Definition.lean`, $A_n$ also has a bound on the coefficients of $\alp
 
 **Its limit.** $\lim T$ is the least $\kappa$ such that all elements of $H_T(\kappa)$ below $\Omega = C(T, 0)$ are below $\kappa$ (`Single/Limit.lean`). The countable terms name exactly the ordinals below $\lim T$.
 
-**Explanation:** `document/DoR-ocf.pdf` explains the definition, the order and the fundamental sequences, and has a table of values, most of them conjectures.
+**Explanation:** [`document/DoR-ocf.pdf`](./document/DoR-ocf.pdf) explains the definition, the order and the fundamental sequences, and has a table of values, most of them conjectures.
 
 ## What is proved and what is not
 
