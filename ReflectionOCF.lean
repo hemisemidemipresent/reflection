@@ -1,2 +1,6 @@
 import ReflectionOCF.Corollaries
 import ReflectionOCF.Properties.Values
+import ReflectionOCF.Single.LowerBound
+import ReflectionOCF.Single.Upper.UpperBound
+import ReflectionOCF.Single.NotationCorrect
+import ReflectionOCF.Single.FundamentalCorrect

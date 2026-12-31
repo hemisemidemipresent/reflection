@@ -1,39 +1,38 @@
-# An ordinal collapsing function for KP + $\Pi_N$-reflection
+# A Lean 4 formalization of two ordinal collapsing functions, both with the same proof-theoretic strength
 
-A Lean 4 formalization of one family of collapsing functions $\psi_\pi^\nu(a)$, one function for each $N \ge 3$, and of its proof-theoretic strength.
+| | Notation | Large ordinal | Defined in |
+|---|---|---|---|
+| **Modified Arai's OCF** | $\psi_\pi^\nu(a)$, one function for each $N \ge 3$ | $K$ | `ReflectionOCF/Definition/` |
+| **Degrees of Reflection OCF** | $C(\alpha, \beta)$, a single function | $T$ | `ReflectionOCF/Single/` |
 
-> ## Main theorem
->
-> For every $N \ge 3$ and every ordinal $K$ satisfying the hypothesis `Pos (N-1) K univ` (see below):
->
-> $$\lvert \mathsf{KP} + \Pi_N\text{-reflection} \rvert = \psi_\Omega(\varepsilon_{K+1})$$
->
-> ```lean
-> theorem ROCF.Nt.exact_own (B : Big N) : PTO N = limO B
-> ```
->
-> File: `ReflectionOCF/MainTheorem.lean`. No `sorry`, no added axioms.
+Write $\lvert \mathsf{KP} + \Pi_N\text{-reflection} \rvert$ for the proof-theoretic ordinal of $\mathsf{KP} + \Pi_N$-reflection. The main theorems are
 
-Here `B : Big N` packages $K$, $N \ge 3$ and the hypothesis on $K$. `PTO N` is the proof-theoretic ordinal of $\mathsf{KP} + \Pi_N$-reflection.
-`limO B` is $\psi_\Omega(\varepsilon_{K+1})$, and `limO_eq` shows that it is the supremum of
+$$\psi_\Omega(\varepsilon_{K+1}) = \lvert \mathsf{KP} + \Pi_N\text{-reflection} \rvert \qquad\text{and}\qquad \lim T = \sup_N\ \lvert \mathsf{KP} + \Pi_N\text{-reflection} \rvert .$$
 
-$$\psi_\Omega(K+1),\quad \psi_\Omega(\omega^{K+1}),\quad \psi_\Omega(\omega^{\omega^{K+1}}),\quad \dots$$
+So the strength is the same when all $N$ are taken together: the Modified Arai's OCF reaches the supremum through its family of functions, and the Degrees of Reflection OCF reaches it with one function.
 
-The hypothesis holds if $K$ is $\Pi^1_{N-2}$-indescribable, which is the usual assumption (`Indescribable.pos`, `Nt.exact_indescribable`).
+```lean
+theorem ROCF.Nt.exact_own (B : Big N) : PTO N = limO B                -- MainTheorem.lean
+theorem ROCF.Single.limit_claim (hL : Large T) : LimitClaim T         -- lim T = PTOω, Single/Upper/UpperBound.lean
+```
 
-**Read `HANDOFF.md` for what is not proved.**
+There is no `sorry` and there are no added axioms. Both theorems assume that a suitable large ordinal exists. [What is proved and what is not](#what-is-proved-and-what-is-not) is listed below.
 
-## Definition
+## Positive sets
 
-Fix $N \ge 3$ and $K$. Write $\Omega = \omega_1$, $\mathbin{\sharp}$ for the natural sum, $Z = \omega^{K \mathbin{\sharp} K}$, and $x^+$ for the least uncountable cardinal above $x$ (so $0^+ = \Omega$).
-
-**Reflection** (`Definition/Reflection.lean`). A set $X$ of ordinals is
+Both definitions use this notion in place of "stationary" (`Pos` in `Definition/Reflection.lean`). A set $X$ of ordinals is
 
 * *$0$-positive* in $\pi$ if it is unbounded in $\pi$;
 * *$(n+1)$-positive* in $\pi$ if $\pi$ is a limit and, for every family $(Y_i)_{i \lt \pi}$ where $Y_i$ is $l_i$-positive in $\pi$ for some $l_i \le n$, there is $\kappa \in X$ with $0 \lt \kappa \lt \pi$
   such that $Y_i$ is $l_i$-positive in $\kappa$ for all $i \lt \kappa$.
 
-The hypothesis on $K$ is that the class of all ordinals is $(N-1)$-positive in $K$. "$1$-positive in $\pi$" for the class of all ordinals means that $\pi$ is regular and uncountable.
+"$\pi$ is $n$-positive" means that the class of all ordinals is $n$-positive in $\pi$. An ordinal is $1$-positive iff it is regular and uncountable. Every $\Pi^1_n$-indescribable cardinal is $(n+1)$-positive.
+
+## Modified Arai's OCF
+
+It uses the idea of reflection degrees in base-$\Lambda$ form from T. Arai, [arXiv:1907.07611](https://arxiv.org/abs/1907.07611), but it is not a transcription of Arai's definition. In particular, the degree $\nu$ takes part in the stage, which makes collapses injective in all arguments.
+
+Fix $N \ge 3$ and an $(N-1)$-positive $K$. Write $\Omega = \omega_1$, $\mathbin{\sharp}$ for the natural sum, $Z = \omega^{K \mathbin{\sharp} K}$, and $x^+$ for the least uncountable cardinal above $x$ (so $0^+ = \Omega$).
 
 **Degrees** (`Definition/Degrees.lean`). Expressions $\varnothing$ and $x + \Lambda^y \cdot c$, where $x, y$ are expressions and $c$ is an ordinal, called a *coefficient*. $\Lambda$ is only a symbol.
 A degree of a collapse is a sequence $\nu = (\nu_2, \dots, \nu_{N-1})$.
@@ -59,8 +58,7 @@ We write $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ if $\xi$ has a beginning $p + \Lamb
 
 Write $H_a$ for $H_{(a,0)}$, and $H(\kappa)$ when $X$ is the set of ordinals below $\kappa$.
 
-**Classes $\mathrm{Mh}$.** $\pi \in \mathrm{Mh}_k(\xi)$ if, for $\xi \ne \varnothing$, the class of all ordinals is $(k-1)$-positive in $\pi$, and for all $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ whose coefficients $c$ satisfy $c \in H_c(\pi)$,
-the set
+**Classes $\mathrm{Mh}$.** $\pi \in \mathrm{Mh}_k(\varnothing)$ always holds. For $\xi \ne \varnothing$, $\pi \in \mathrm{Mh}_k(\xi)$ if $\pi$ is $(k-1)$-positive and, for all $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ whose coefficients $c$ satisfy $c \in H_c(\pi)$, the set
 
 $$\lbrace \kappa \lt \pi : \kappa \in \mathrm{Mh}_i(\nu_i) \text{ for } k \le i \lt N \rbrace$$
 
@@ -74,60 +72,108 @@ is $(k-1)$-positive in $\pi$.
 
 If there is no such $\kappa$, the value is $\pi$.
 
-For $N = 3$ a degree is a single ordinal and "$\kappa \in \mathrm{Mh}_2(c)$" says that $\kappa$ is regular and, for all $d \lt c$ with $d \in H_d(\kappa)$, the ordinals of degree $d$ are stationary in $\kappa$.
-`document/ocf.pdf` explains this case first, with examples and exercises.
+**Its limit.** $\psi_\Omega(\varepsilon_{K+1})$ (`limO`) is the supremum of $\psi_\Omega(K+1),\ \psi_\Omega(\omega^{K+1}),\ \psi_\Omega(\omega^{\omega^{K+1}}),\ \dots$ (`limO_eq`).
 
-## Other results
+**Explanation:** `document/ocf.pdf` starts with $N = 3$, where a degree is a single ordinal, and has examples and exercises.
 
-| Statement | Lean name | File |
+## Degrees of Reflection OCF
+
+It follows the ideas of Solarzone's Reflection OCF, with a changed definition: there are no fundamental sequences in it and no case distinction on $\alpha$.
+
+Let $T$ be $n$-positive for every $n$. Second arguments are ordinals $\beta \lt T$. First arguments are ordinals $\alpha \lt \varepsilon_{T+1}$ in hereditary base-$T$ normal form
+
+$$\alpha = T^{\gamma_1} c_1 + \cdots + T^{\gamma_k} c_k, \qquad \gamma_1 \gt \cdots \gt \gamma_k, \qquad 0 \lt c_i \lt T .$$
+
+* The *coefficients* of $\alpha$ are $c_1, \dots, c_k$ and, hereditarily, those of $\gamma_1, \dots, \gamma_k$.
+* The *last exponent* is $\mathrm{lx}(\alpha) = \gamma_k$, and $\mathrm{lx}(0) = 0$.
+
+**Hulls.** $H_s(X)$ is the least set containing $X \cup \lbrace 0 \rbrace$ and closed under $\eta, \gamma \mapsto C(\eta, \gamma)$ for those $\eta$ whose coefficients are all in the set and below $s$. Again $H_s(\kappa)$ means that $X$ is the set of ordinals below $\kappa$.
+
+**Coherence.** $\alpha$ is *coherent* at $\kappa$ if $c \in H_c(\kappa)$ for every coefficient $c$ of $\alpha$.
+
+**Classes $A_n$.** $\kappa \in A_n(0)$ always holds. For $\alpha \ne 0$, $\kappa \in A_n(\alpha)$ if $\kappa$ is $n$-positive and, for every $\alpha' \lt \alpha$ that is coherent at $\kappa$, the set
+
+$$A_n(\alpha') \cap A_{n+1}(\mathrm{lx}(\alpha')) \cap A_{n+2}(\mathrm{lx}(\mathrm{lx}(\alpha'))) \cap \cdots$$
+
+is $n$-positive in $\kappa$.
+
+**The collapsing function.** $C(\alpha, \beta)$ is the least $\kappa \gt \beta$ such that $\alpha$ is coherent at $\kappa$ and
+
+$$\kappa \in A_0(\alpha) \cap A_1(\mathrm{lx}(\alpha)) \cap A_2(\mathrm{lx}(\mathrm{lx}(\alpha))) \cap \cdots .$$
+
+In `Single/Definition.lean`, $A_n$ also has a bound on the coefficients of $\alpha'$, which the recursion needs. `Lv.up` shows that the bound does not matter.
+
+**Its limit.** $\lim T$ is the least $\kappa$ such that all elements of $H_T(\kappa)$ below $\Omega = C(T, 0)$ are below $\kappa$ (`Single/Limit.lean`). The countable terms name exactly the ordinals below $\lim T$.
+
+**Explanation:** `document/DoR-ocf.pdf` explains the definition, the order and the fundamental sequences, and has a table of values, most of them conjectures.
+
+## What is proved and what is not
+
+✅ proved in Lean · 🟡 partly done, or defined and tested without a proof · ❌ not done
+
+Names are in the namespace `ROCF`.
+
+| | Modified Arai's OCF | Degrees of Reflection OCF |
 |---|---|---|
-| $\le$ : the upper bound | `PTO_le_limO` | `UpperBound/Main.lean` |
-| $\ge$ : the lower bound | `Nt.lower_own` | `MainTheorem.lean` |
-| the value does not depend on $K$ | `Nt.limO_indep` | `Corollaries.lean` |
-| $\Pi^1_n$-indescribable cardinals are $(n+1)$-positive | `Indescribable.pos` | `Properties/Indescribable.lean` |
-| the theorem holds for every $\Pi^1_{N-2}$-indescribable $K$ | `Nt.exact_indescribable` | `Corollaries.lean` |
-| with one measurable cardinal (normal ultrafilter), the theorem holds for all $N$ | `Nt.exact_measurable` | `Corollaries.lean` |
-| $\mathsf{KP} + \Pi_\omega$-reflection has the supremum over all $N$ | `Nt.exact_omega` | `Corollaries.lean` |
-| $\psi_\pi^\nu(a) \lt \pi$ determines $\pi$, $a$ and $\nu$ | `Own.psi_inj` | `Definition/Psi.lean` |
-| collapses exist | `Own.psi_lt` | `Properties/Existence.lean` |
-| equal values only for equal terms | `Nt.ev_inj` | `LowerBound/Terms/Terms.lean` |
-| every element of a hull has a term; no gaps below $\Omega$ | `Nt.den_hull`, `Nt.nogap` | `LowerBound/Terms/Values.lean` |
-| comparison of terms by recursion | `Nt.cmp_ok` | `LowerBound/Terms/Comparison.lean` |
-| powers of $\omega$ below $K$ are values of $\psi$ | `Own.Loc.val`, `Own.h_powK` | `Properties/Powers.lean` |
-| $\psi_\Omega(0) = 1$, $\psi_\Omega(1) = \omega$, $\psi_\Omega(\Omega) = \varepsilon_0$ | `Own.psi_zero`, `Own.psi_1`, `Own.psi_Om` | `Properties/Values.lean` |
+| **The function** | | |
+| Definition | ✅ `Own.psi` | ✅ `Single.C` |
+| Collapses exist | ✅ below $\pi$ if the inputs are available and $\pi$ reflects enough: `Own.psi_lt` | ✅ $C(\alpha,\beta) \lt T$ for all $\alpha \lt \varepsilon_{T+1}$, $\beta \lt T$: `Single.C_lt` |
+| Injectivity | ✅ proper values determine $\pi$, $a$, $\nu$: `Own.psi_inj` | ✅ values determine $\alpha$: `Single.C_inj` |
+| **Strength** | | |
+| Upper bound | ✅ `PTO_le_limO` | ✅ `Single.lim_le_PTOω` |
+| Lower bound | ✅ `Nt.lower_own` | ✅ `Single.PTOω_le_lim` |
+| Exact strength | ✅ for each $N$: `Nt.exact_own` | ✅ for the supremum over all $N$: `Single.limit_claim` |
+| Exact strength of $\mathsf{KP} + \Pi_\omega$-reflection | ✅ as a supremum over $N$, from a measurable cardinal: `Nt.exact_omega` | ✅ `Single.limit_claim` |
+| **Terms and ordering** | | |
+| Unique normal forms | ✅ `Nt.ev_inj` | ✅ `CT.val_inj` |
+| Every countable value has a term, without gaps | ✅ `Nt.den_hull`, `Nt.nogap` | ✅ `CT.exists_iff` |
+| Comparison by recursion on terms | ✅ `Nt.cmp_ok` | ✅ `CT.lt_iff` |
+| Executable ordering and normal-form check | ❌ | ✅ `CT.lt`, `CT.legal`, usable with `#eval` |
+| Ordering proved primitive recursive (or `Computable` in Mathlib's sense) | ❌ | ❌ |
+| Well-ordering of the countable terms | ✅ from a large $K$: `Nt.exact_type` gives the order type | ✅ from a large $T$: `CT.wo`, `CT.type_eq` |
+| **Fundamental sequences** | | |
+| Definition | ❌ | ✅ executable: `CT.seq`, `CT.cof` |
+| $v[n]$ is legal, increasing and converges to $v$ | ❌ | 🟡 tested on about 175 000 limits without an error, not proved ([details](ReflectionOCF/Single/FUNDAMENTAL_SEQUENCES.md)) |
+| **The large ordinal** | | |
+| Sufficient assumption | ✅ $K$ is $\Pi^1_{N-2}$-indescribable: `Nt.exact_indescribable` | ✅ one measurable cardinal: `Single.Large.of_measurable` |
+| The limit does not depend on its choice | ✅ `Nt.limO_indep` | ✅ immediate from `Single.limit_claim` |
+| No large $K$ / $T$: linearity and well-foundedness of the terms without it | ❌ | ❌ the programs do not mention $T$, but their correctness proofs use it |
+| **Values** | | |
+| Small values | ✅ $\psi_\Omega(0) = 1$, $\psi_\Omega(1) = \omega$, $\psi_\Omega(\Omega) = \varepsilon_0$, and $\psi_\pi(b)$ for $b \lt \pi = \mu^+$: `Own.psi_zero`, `Own.psi_1`, `Own.psi_Om`, `Own.Loc.val` | ✅ $C(0,\beta) = \beta+1$, $C(\alpha,\beta) = \beta + \omega^\alpha$ for $\alpha \le \beta$, $C(\Omega,0) = \varepsilon_0$: `Single.C_zero`, `Single.C_low`, `Single.C_Om` |
+| Large cardinals as values | ❌ no values of $\psi_K$ | ✅ next regular $C(T,\beta)$, next weakly Mahlo $C(T^2,\beta)$, next $n$-positive $C(T \uparrow\uparrow n,\beta)$: `Single.C_T`, `Single.C_sq`, `Single.C_tower` |
+| Larger countable values ($\zeta_0$, $\Gamma_0$, Bachmann–Howard, …) | ❌ expected values in `document/ocf.pdf` | ❌ expected values in `document/DoR-ocf.pdf` |
 
-(All names are in the namespace `ROCF`.)
+Two conventions matter for reading the strength results. `PTO N` is a supremum over all *arithmetical* well-orderings, not only primitive recursive ones, and "provable" is defined as true in all models. `HANDOFF.md` has the details, the open problems and notes on the proofs.
 
 ## Folders
 
 ```
-ReflectionOCF/
 ├── README.md                    this file
 ├── HANDOFF.md                   open problems, caveats, notes for the next person
-├── document/                    ocf.tex, ocf.pdf: definition, examples, exercises with answers
-├── lakefile.toml, lean-toolchain
-├── ReflectionOCF.lean         imports everything
+├── document/                    ocf.typ, ocf.pdf: Modified Arai's OCF
+│                                DoR-ocf.typ, DoR-ocf.pdf: Degrees of Reflection OCF
+├── ReflectionOCF.lean           imports everything
 └── ReflectionOCF/
+    ├── Audit.lean               prints the axioms used
+    ├── Foundations/             formulas, KP + Π_N-reflection and PTO, stationary sets, indescribability
+    │
+    │   Modified Arai's OCF
+    ├── Definition/              Reflection (used by both), Degrees, NaturalSum, Codes, Psi
+    ├── Properties/              existence, hulls, powers, values, measurable and indescribable cardinals
+    ├── UpperBound/              PTO N ≤ ψ_Ω(ε_{K+1}): operator controlled derivations
+    ├── LowerBound/              the notation system and the well-ordering proof
     ├── MainTheorem.lean         exact_own
     ├── Corollaries.lean
-    ├── Audit.lean               prints the axioms used
-    ├── Foundations/             formulas, KP + Π_N-reflection and PTO, regular and stationary, indescribability
-    ├── Definition/              Reflection, Degrees, NaturalSum, Codes, Psi
-    ├── Properties/              Existence, Arithmetic, Hulls, Powers, Values, Measurable, Indescribable
-    ├── UpperBound/
-    │   ├── Abstract/            operator controlled derivations, lowering degrees, collapsing
-    │   ├── Models/              from underivable sentences to models of KP + Π_N-reflection
-    │   ├── Instance.lean        ψ satisfies the assumptions made in Abstract/
-    │   ├── Embedding/           ramified set theory, the axioms are derivable
-    │   └── Main.lean            PTO N ≤ ψ_Ω(ε_{K+1})
-    └── LowerBound/
-        ├── Definability/        Δ₀ relations in models, definability over V_ω
-        ├── WellOrdering/        distinguished sets inside a model of KP + Π_N-reflection
-        ├── Terms/               the notation system; it has the facts used in WellOrdering/
-        └── Levels.lean
+    │
+    │   Degrees of Reflection OCF
+    └── Single/                  Expressions, Definition, Existence, Values, Limit, NormalForm
+        ├── LowerBound.lean      PTOω ≤ lim T, by embedding the terms of the Modified Arai's OCF
+        ├── Upper/               lim T ≤ PTOω, a well-ordering proof (on paper: UPPER_BOUND.md)
+        ├── Notation.lean        computable terms, order and normal forms; NotationCorrect.lean proves them correct
+        └── FundamentalSequences.lean, FundamentalCorrect.lean, FUNDAMENTAL_SEQUENCES.md
 ```
 
-**Where to start reading:** `Definition/Reflection`, `Degrees`, `Codes`, `Psi` (in this order), then `Foundations/ProofTheoreticOrdinal`, then `MainTheorem`.
+**Where to start reading:** `Definition/Reflection`, then `Degrees`, `Codes`, `Psi` for the Modified Arai's OCF, or `Single/Expressions`, `Single/Definition` for the Degrees of Reflection OCF. `Foundations/ProofTheoreticOrdinal` defines the strength.
 
 ## Build
 
@@ -137,4 +183,4 @@ lake build
 lake env lean ReflectionOCF/Audit.lean
 ```
 
-Lean 4.20.0, Mathlib v4.20.0. See `HANDOFF.md`, section 3, for how the build was checked.
+Lean 4.20.0, Mathlib v4.20.0.

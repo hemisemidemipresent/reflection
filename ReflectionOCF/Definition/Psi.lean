@@ -4,7 +4,7 @@ import Mathlib.Data.Prod.Lex
 import ReflectionOCF.Definition.Codes
 
 /-!
-# The collapsing functions
+# Modified Arai's OCF: the collapsing functions `ψ_π^ν(a)`
 
 For fixed `N ≥ 3` and an ordinal `K` which is `(N-1)`-positive (`Pos (N-1) K univ`, a combinatorial consequence of `Π^1_{N-2}`-indescribability, see `Properties/Indescribable`), define by
 recursion on the stage `(a, e)`, ordered lexicographically:

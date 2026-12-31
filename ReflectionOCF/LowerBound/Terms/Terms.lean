@@ -1,7 +1,7 @@
 import ReflectionOCF.UpperBound.Main
 
 /-!
-# A notation system for the collapsing functions, for every `N ≥ 3`
+# A notation system for the Modified Arai's OCF, for every `N ≥ 3`
 
 `Tt`: terms, one sort. `ev`: values in the ordinals, for a fixed `K`. A degree is coded by a term `d`: `ps π d s` has the value `ψ_π^ν(s)` with `code ν = ev d`. `Lg β`: legal
 terms in which all stages are `< β`: normal forms, and only admissible collapses with proper values. `ev_inj`: legal terms with the same value are equal.

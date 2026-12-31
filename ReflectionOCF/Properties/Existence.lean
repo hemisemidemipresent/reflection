@@ -3,7 +3,7 @@ import Mathlib.SetTheory.Cardinal.Ordinal
 import ReflectionOCF.Definition.Psi
 
 /-!
-# Main properties of the collapsing functions
+# Main properties of the Modified Arai's OCF
 
 * `Mh.refl`: "`π ∈ Mh_k(ξ)`" is reflected by every set that is positive at a level `≥ k`.
 * `Mh.sn`: if `π ∈ Mh_k(ξ) ∩ Mh_{k+1}(η)` is `k`-positive, then `π ∈ Mh_k(ξ + Λ^η·c)` for **every** `c`. This is the step that turns reflection of one level into
