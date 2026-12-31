@@ -1,4 +1,6 @@
-# A Lean 4 formalization of two ordinal collapsing functions, both with the same proof-theoretic strength
+# Lean 4 Formalization of two $\Pi_n$-reflection-level OCFs
+
+> yes this is obviously AI-generated
 
 | | Notation | Large ordinal | Defined in |
 |---|---|---|---|
@@ -22,15 +24,15 @@ There is no `sorry` and there are no added axioms. Both theorems assume that a s
 
 Both definitions use this notion in place of "stationary" (`Pos` in `Definition/Reflection.lean`). A set $X$ of ordinals is
 
-* *$0$-positive* in $\pi$ if it is unbounded in $\pi$;
-* *$(n+1)$-positive* in $\pi$ if $\pi$ is a limit and, for every family $(Y_i)_{i \lt \pi}$ where $Y_i$ is $l_i$-positive in $\pi$ for some $l_i \le n$, there is $\kappa \in X$ with $0 \lt \kappa \lt \pi$
+- $0$-positive in $\pi$ if it is unbounded in $\pi$;
+- $(n+1)$-positive in $\pi$ if $\pi$ is a limit and, for every family $(Y_i)_{i \lt \pi}$ where $Y_i$ is $l_i$-positive in $\pi$ for some $l_i \le n$, there is $\kappa \in X$ with $0 \lt \kappa \lt \pi$
   such that $Y_i$ is $l_i$-positive in $\kappa$ for all $i \lt \kappa$.
 
-"$\pi$ is $n$-positive" means that the class of all ordinals is $n$-positive in $\pi$. An ordinal is $1$-positive iff it is regular and uncountable. Every $\Pi^1_n$-indescribable cardinal is $(n+1)$-positive.
+" $\pi$ is $n$-positive " means that the class of all ordinals is $n$-positive in $\pi$. An ordinal is $1$-positive iff it is regular and uncountable. Every $\Pi^1_n$-indescribable cardinal is $(n+1)$-positive.
 
 ## Modified Arai's OCF
 
-It uses the idea of reflection degrees in base-$\Lambda$ form from T. Arai, [arXiv:1907.07611](https://arxiv.org/abs/1907.07611), but it is not a transcription of Arai's definition. In particular, the degree $\nu$ takes part in the stage, which makes collapses injective in all arguments.
+It uses the idea of reflection degrees in base- $\Lambda$ form from T. Arai, [arXiv:1907.07611](https://arxiv.org/abs/1907.07611), but it is not a transcription of Arai's definition. In particular, the degree $\nu$ takes part in the stage, which makes collapses injective in all arguments.
 
 Fix $N \ge 3$ and an $(N-1)$-positive $K$. Write $\Omega = \omega_1$, $\mathbin{\sharp}$ for the natural sum, $Z = \omega^{K \mathbin{\sharp} K}$, and $x^+$ for the least uncountable cardinal above $x$ (so $0^+ = \Omega$).
 
@@ -58,7 +60,7 @@ We write $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ if $\xi$ has a beginning $p + \Lamb
 
 Write $H_a$ for $H_{(a,0)}$, and $H(\kappa)$ when $X$ is the set of ordinals below $\kappa$.
 
-**Classes $\mathrm{Mh}$.** $\pi \in \mathrm{Mh}_k(\varnothing)$ always holds. For $\xi \ne \varnothing$, $\pi \in \mathrm{Mh}_k(\xi)$ if $\pi$ is $(k-1)$-positive and, for all $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ whose coefficients $c$ satisfy $c \in H_c(\pi)$, the set
+**Classes $\mathrm{Mh}$.** $\pi \in \mathrm{Mh}\_k(\varnothing)$ always holds. For $\xi \ne \varnothing$, $\pi \in \mathrm{Mh}\_k(\xi)$ if $\pi$ is $(k-1)$-positive and, for all $(\nu_k, \dots, \nu_{N-1}) \lt \xi$ whose coefficients $c$ satisfy $c \in H_c(\pi)$, the set
 
 $$\lbrace \kappa \lt \pi : \kappa \in \mathrm{Mh}_i(\nu_i) \text{ for } k \le i \lt N \rbrace$$
 
@@ -80,7 +82,7 @@ If there is no such $\kappa$, the value is $\pi$.
 
 It follows the ideas of Solarzone's Reflection OCF, with a changed definition: there are no fundamental sequences in it and no case distinction on $\alpha$.
 
-Let $T$ be $n$-positive for every $n$. Second arguments are ordinals $\beta \lt T$. First arguments are ordinals $\alpha \lt \varepsilon_{T+1}$ in hereditary base-$T$ normal form
+Let $T$ be $n$-positive for every $n$. Second arguments are ordinals $\beta \lt T$. First arguments are ordinals $\alpha \lt \varepsilon_{T+1}$ in hereditary base- $T$ normal form
 
 $$\alpha = T^{\gamma_1} c_1 + \cdots + T^{\gamma_k} c_k, \qquad \gamma_1 \gt \cdots \gt \gamma_k, \qquad 0 \lt c_i \lt T .$$
 
